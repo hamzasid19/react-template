@@ -1,69 +1,233 @@
-# React + TypeScript + Vite
+Here’s a **detailed `README.md`** tailored for your React + Vite + TypeScript project template, written in a way that makes it polished and useful for GitHub users who want to use your template:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+# ⚡ React + Vite + TypeScript Template
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-## Expanding the ESLint configuration
+A modern **React + Vite + TypeScript** starter template that comes pre-configured with essential tools and best practices. This template helps you quickly start new projects with an opinionated setup that includes routing, state management, validation, UI utilities, and performance optimizations.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### 📦 Core Setup
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Vite + React + TypeScript** – Blazing fast dev environment with type safety.
+- **React Router (Browser Router + useRoutes)** – For declarative routing.
+- **TailwindCSS** – Utility-first CSS framework with **Prettier plugin** for class sorting.
+- **Path alias (`@/`)** – Configured using Node's path module for cleaner imports.
+
+### 🧩 State Management
+
+- **Redux Toolkit Store** – Pre-configured with `apiSlice` and typed hooks (`useAppDispatch`, `useAppSelector`).
+
+### 📝 Forms & Validation
+
+- **React Hook Form** – For performant and type-safe forms.
+- **Zod** – Schema validation + type inference.
+- **@hookform/resolvers** – For seamless integration with Zod.
+- Example form template (`FormTemplate`) with **login schema** and error handling.
+
+### 🎨 Global UI Components
+
+Reusable, customizable components to accelerate development:
+
+- **Input** – Includes label, input, and error handling with RHF support.
+- **Button** – With `primary`, `secondary`, and default variants.
+- **Image** – Optimized image component with fallback support.
+- **Container** – Responsive container with max-width and padding.
+- **Layout** – Basic global layout wrapper.
+
+### ⚙️ Utils & Helpers
+
+- **ScrollToTop** – Auto scrolls to top on route change (with product route exception).
+- **Classes utility** – Centralized `disabledClasses` for consistent styling.
+- **constants.ts** – Store for global constants (e.g., URLs).
+
+### 📊 Performance & Build
+
+- **Manual chunks** – Split vendor & app code for better caching.
+- **vite-plugin-visualizer** – Analyze bundle size.
+
+### 🎨 Icons
+
+- **react-icons** installed for easy usage.
+
+---
+
+## 📂 Project Structure
+
+```
+src/
+ ┣ Components/
+ ┃ ┣ Global/
+ ┃ ┃ ┣ Button.tsx
+ ┃ ┃ ┣ Input.tsx
+ ┃ ┃ ┣ Image.tsx
+ ┃ ┃ ┗ Container.tsx
+ ┃ ┗ Form/
+ ┃   ┗ FormTemplate.tsx
+ ┣ Layout/
+ ┃ ┗ GlobalLayout.tsx
+ ┣ Routes/
+ ┃ ┗ Route.tsx
+ ┣ Schema/
+ ┃ ┗ FormSchema.ts
+ ┣ Store/
+ ┃ ┣ store.ts
+ ┃ ┗ hooks.ts
+ ┣ Types/
+ ┃ ┗ ComponentTypes.ts
+ ┣ Utils/
+ ┃ ┣ ScrollToTop.tsx
+ ┃ ┗ Classes.ts
+ ┣ constants.ts
+ ┣ main.tsx
+ ┗ index.css
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🛠️ Installation
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Clone the repository and install dependencies:
+
+```bash
+# Clone this repo
+git clone https://github.com/YOUR_USERNAME/react-vite-ts-template.git
+
+# Navigate into project
+cd react-vite-ts-template
+
+# Install dependencies
+npm install
+# or
+yarn install
+# or
+pnpm install
 ```
+
+---
+
+## 🚀 Usage
+
+### Start Development Server
+
+```bash
+npm run dev
+```
+
+Runs the app in development mode.
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+Builds the app for production.
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+---
+
+## 🧑‍💻 Example Form
+
+Here’s a ready-to-use **login form** using `react-hook-form` + `zod`:
+
+```tsx
+const FormTemplate = () => {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<LoginFormType>({ resolver: zodResolver(loginFormSchema) });
+
+  const onSubmit = (data: LoginFormType) => {
+    console.log(data);
+    reset();
+  };
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <Input
+        type="email"
+        placeholderText="Enter your email"
+        label="email"
+        name="email"
+        error={errors.email?.message}
+        register={register("email")}
+      />
+      <Input
+        type="password"
+        placeholderText="Enter your password"
+        label="password"
+        name="password"
+        error={errors.password?.message}
+        register={register("password")}
+      />
+      <Button type="submit" variant="primary" btnText="Login" />
+    </form>
+  );
+};
+```
+
+---
+
+## 🛡️ ESLint & Prettier
+
+- Configured for **TypeScript + React + Tailwind**.
+- Automatically formats Tailwind classes using Prettier plugin.
+
+---
+
+## 📊 Bundle Analyzer
+
+To analyze bundle size:
+
+```bash
+npm run build
+# open stats.html generated by vite-plugin-visualizer
+```
+
+---
+
+## 🧰 Included Aliases
+
+You can import files from `src` using the `@/` prefix:
+
+```tsx
+import Button from "@/Components/Global/Button";
+import { loginFormSchema } from "@/Schema/FormSchema";
+```
+
+---
+
+## 🤝 Contributing
+
+Feel free to fork this repo and create pull requests. Contributions, issues, and feature requests are welcome!
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+👉 This template is designed for **scalability and production-readiness** while keeping things simple. Perfect for small to medium projects, but flexible enough to extend for larger apps.
+
+---
+
+## 📜 License
+
+This project is licensed under the [MIT License](./LICENSE) – you are free to use, modify, and distribute it for personal and commercial purposes.
+
+---
