@@ -1,5 +1,3 @@
-Here’s a **detailed `README.md`** tailored for your React + Vite + TypeScript project template, written in a way that makes it polished and useful for GitHub users who want to use your template:
-
 ---
 
 # ⚡ React + Vite + TypeScript Template
@@ -66,18 +64,26 @@ src/
  ┃ ┃ ┣ Button.tsx
  ┃ ┃ ┣ Input.tsx
  ┃ ┃ ┣ Image.tsx
- ┃ ┃ ┗ Container.tsx
+ ┃ ┃ ┣ Header.tsx
+ ┃ ┃ ┣ Footer.tsx
+ ┃ ┃ ┗ Typography.tsx
  ┃ ┗ Form/
  ┃   ┗ FormTemplate.tsx
+ ┃ ┗ Container/
+ ┃   ┗ Container.tsx
  ┣ Layout/
  ┃ ┗ GlobalLayout.tsx
  ┣ Routes/
  ┃ ┗ Route.tsx
+ ┣ Hooks/
+ ┃ ┗ ReduxHooks.ts
  ┣ Schema/
  ┃ ┗ FormSchema.ts
  ┣ Store/
  ┃ ┣ store.ts
- ┃ ┗ hooks.ts
+ ┃ ┗ Api Slices/
+ ┃    ┗ apiSlice.ts
+ ┃ ┗ Slices
  ┣ Types/
  ┃ ┗ ComponentTypes.ts
  ┣ Utils/
@@ -96,10 +102,10 @@ Clone the repository and install dependencies:
 
 ```bash
 # Clone this repo
-git clone https://github.com/YOUR_USERNAME/react-vite-ts-template.git
+git clone https://github.com/hamzasid19/react-template.git
 
 # Navigate into project
-cd react-vite-ts-template
+cd react-template
 
 # Install dependencies
 npm install
@@ -133,50 +139,6 @@ Builds the app for production.
 
 ```bash
 npm run preview
-```
-
----
-
-## 🧑‍💻 Example Form
-
-Here’s a ready-to-use **login form** using `react-hook-form` + `zod`:
-
-```tsx
-const FormTemplate = () => {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset,
-  } = useForm<LoginFormType>({ resolver: zodResolver(loginFormSchema) });
-
-  const onSubmit = (data: LoginFormType) => {
-    console.log(data);
-    reset();
-  };
-
-  return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <Input
-        type="email"
-        placeholderText="Enter your email"
-        label="email"
-        name="email"
-        error={errors.email?.message}
-        register={register("email")}
-      />
-      <Input
-        type="password"
-        placeholderText="Enter your password"
-        label="password"
-        name="password"
-        error={errors.password?.message}
-        register={register("password")}
-      />
-      <Button type="submit" variant="primary" btnText="Login" />
-    </form>
-  );
-};
 ```
 
 ---
