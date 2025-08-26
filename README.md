@@ -40,7 +40,7 @@ Reusable, customizable components to accelerate development:
 
 ### ⚙️ Utils & Helpers
 
-- **ScrollToTop** – Auto scrolls to top on route change (with product route exception).
+- **ScrollToTop** – Auto scrolls to top on route change.
 - **Classes utility** – Centralized `disabledClasses` for consistent styling.
 - **constants.ts** – Store for global constants (e.g., URLs).
 
